@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="hr" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Casting Upitnik — OF & CO</title>
+  <meta name="description" content="Ispuni casting upitnik i pridruži se OF&CO timu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #2d1b3d;
+      --cream: #f5e6fa;
+      --gold: #e8b86d;
+      --gold-light: #f5d49a;
+      --muted: #9a7aaa;
+      --border: rgba(232,184,109,0.18);
+      --border-focus: rgba(232,184,109,0.6);
+      --card-bg: rgba(255,255,255,0.025);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #2d1b3d;
+      color: #f5e6fa;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: linear-gradient(to bottom, rgba(45,27,61,0.97) 0%, transparent 100%);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-back {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,230,250,0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-back:hover { color: var(--gold); }
+
+    /* PAGE */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8rem 1.5rem 5rem;
+    }
+    .page::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse at center, rgba(232,184,109,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* HEADER */
+    .form-header {
+      text-align: center;
+      max-width: 580px;
+      margin-bottom: 3rem;
+      animation: fadeUp 0.8s 0.2s both;
+    }
+    .form-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: #f5e6fa;
+      margin-bottom: 0.8rem;
+    }
+    .form-title em { font-style: italic; color: var(--gold-light); }
+    .form-desc { font-size: 0.88rem; color: rgba(245,230,250,0.4); }
+
+    /* FORM CARD */
+    .form-card {
+      width: 100%;
+      max-width: 660px;
+      border: 1px solid var(--border);
+      background: #2d1b3d;
+      animation: fadeUp 0.8s 0.4s both;
+      overflow: hidden;
+    }
+
+    /* SECTIONS */
+    .form-section {
+      padding: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-section:last-of-type { border-bottom: none; }
+
+    .section-heading {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* FIELDS */
+    .field { margin-bottom: 1.6rem; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label, .field-label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,230,250,0.55);
+      margin-bottom: 0.55rem;
+    }
+    .req { color: rgba(232,184,109,0.6); margin-left: 0.2rem; }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="number"],
+    .field textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: #f5e6fa;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      padding: 0.8rem 1rem;
+      outline: none;
+      border-radius: 0;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: rgba(245,230,250,0.4); }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--border-focus);
+      background: rgba(232,184,109,0.04);
+    }
+    .field textarea { resize: vertical; min-height: 120px; }
+
+    /* NAME ROW */
+    .name-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .name-sub {
+      font-size: 0.67rem;
+      color: rgba(245,230,250,0.22);
+      margin-top: 0.3rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* RADIO PILLS */
+    .radio-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.2rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: rgba(245,230,250,0.55);
+      transition: all 0.25s;
+      user-select: none;
+    }
+    .radio-pill input[type="radio"] { display: none; }
+    .radio-pill:hover { border-color: var(--border-focus); color: #f5e6fa; }
+    .radio-pill.checked {
+      border-color: var(--gold);
+      background: rgba(232,184,109,0.08);
+      color: #f5e6fa;
+    }
+    .radio-dot {
+      width: 12px; height: 12px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .radio-pill.checked .radio-dot::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    /* CHECKBOXES */
+    .check-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: rgba(245,230,250,0.55);
+      padding: 0.5rem 0;
+      transition: color 0.25s;
+      user-select: none;
+    }
+    .check-item input[type="checkbox"] { display: none; }
+    .check-item:hover { color: #f5e6fa; }
+    .check-item.checked { color: #f5e6fa; }
+    .check-box {
+      width: 16px; height: 16px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      position: relative;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .check-item.checked .check-box {
+      border-color: var(--gold);
+      background: rgba(232,184,109,0.12);
+    }
+    .check-item.checked .check-box::after {
+      content: '✓';
+      position: absolute;
+      top: -3px; left: 1px;
+      font-size: 0.78rem;
+      color: var(--gold);
+    }
+
+    /* DA/NE TABLE */
+    .dane-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+    }
+    .dane-table thead th {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.7rem 1.2rem;
+      text-align: center;
+      background: rgba(232,184,109,0.07);
+      border-bottom: 1px solid var(--border);
+    }
+    .dane-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .dane-table tbody tr:last-child { border-bottom: none; }
+    .dane-table tbody tr:hover { background: rgba(232,184,109,0.04); }
+    .dane-table tbody td {
+      padding: 1rem 1.2rem;
+      font-size: 0.87rem;
+      color: rgba(245,230,250,0.6);
+    }
+    .dane-table tbody td.r-cell { text-align: center; width: 80px; }
+
+    .table-radio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .table-radio input[type="radio"] { display: none; }
+    .table-dot {
+      width: 18px; height: 18px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      position: relative;
+      transition: border-color 0.25s;
+    }
+    .table-radio:hover .table-dot { border-color: var(--border-focus); }
+    .table-radio.checked .table-dot { border-color: var(--gold); }
+    .table-radio.checked .table-dot::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    /* DISCLAIMER */
+    .disclaimer {
+      font-size: 0.8rem;
+      color: rgba(245,230,250,0.35);
+      line-height: 1.6;
+    }
+    .disclaimer strong {
+      display: block;
+      margin-top: 0.5rem;
+      color: rgba(245,230,250,0.5);
+      letter-spacing: 0.04em;
+    }
+
+    /* SUBMIT */
+    .form-footer {
+      padding: 2rem 2.5rem;
+      border-top: 1px solid var(--border);
+      background: rgba(232,184,109,0.04);
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--gold);
+      border: none;
+      color: #2d1b3d;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 1.1rem 2rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .form-note {
+      font-size: 0.72rem;
+      color: rgba(245,230,250,0.45);
+      text-align: center;
+      margin-top: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* SUCCESS */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 4rem 2rem;
+      max-width: 500px;
+      animation: fadeUp 0.6s both;
+    }
+    .success-state.visible { display: block; }
+    .form-card.hidden, .form-header.hidden { display: none; }
+
+    .success-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+    .success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: #f5e6fa;
+      margin-bottom: 0.8rem;
+    }
+    .success-title em { font-style: italic; color: var(--gold-light); }
+    .success-msg {
+      font-size: 0.88rem;
+      color: rgba(245,230,250,0.4);
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .btn-back {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(232,184,109,0.35);
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-back:hover { border-color: var(--gold); background: rgba(232,184,109,0.07); }
+
+    footer {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.7rem;
+      color: rgba(245,230,250,0.4);
+      letter-spacing: 0.1em;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      /* Nav */
+      nav { padding: 1rem 1.2rem; }
+      .nav-logo { font-size: 1.1rem; }
+      .nav-back { font-size: 0.68rem; }
+
+      /* Page padding */
+      .page { padding: 6rem 0.8rem 3rem; }
+
+      /* Header */
+      .form-title { font-size: 2rem; }
+
+      /* Form card */
+      .form-card { border-left: none; border-right: none; }
+      .form-section { padding: 1.8rem 1.2rem; }
+      .form-footer { padding: 1.2rem 1.2rem; }
+
+      /* Name row — jedno ispod drugog */
+      .name-row { grid-template-columns: 1fr; }
+
+      /* iOS: font-size >= 16px na inputima sprečava auto-zoom */
+      .field input[type="text"],
+      .field input[type="email"],
+      .field input[type="tel"],
+      .field input[type="number"],
+      .field textarea { font-size: 16px; }
+
+      /* DA/NE tablica — uži padding, čitljiviji tekst */
+      .dane-table tbody td { padding: 0.75rem 0.8rem; font-size: 0.8rem; }
+      .dane-table tbody td.r-cell { width: 52px; }
+      .dane-table thead th { padding: 0.6rem 0.8rem; font-size: 0.6rem; }
+
+      /* Radio pills — puni width */
+      .radio-row { flex-direction: column; }
+      .radio-pill { width: 100%; }
+
+      /* Checkboxes — veći touch target */
+      .check-item { padding: 0.7rem 0; }
+      .check-box { width: 20px; height: 20px; }
+
+      /* Submit btn */
+      .btn-submit { padding: 1.1rem; font-size: 0.8rem; }
+
+      /* Success */
+      .success-state { padding: 3rem 1rem; }
+    }
+
+    /* Srednji mobiteli */
+    @media (min-width: 521px) and (max-width: 680px) {
+      .page { padding: 7rem 1.2rem 3rem; }
+      .form-section { padding: 2rem 1.8rem; }
+      .radio-row { flex-wrap: wrap; }
+      .radio-pill { flex: 1 1 calc(50% - 0.4rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">OF & CO</a>
+    <a class="nav-back" href="index.html">← Natrag</a>
+  </nav>
+
+  <div class="page">
+
+    <div class="form-header" id="formHeader">
+      <span class="form-eyebrow">Casting upitnik</span>
+      <h1 class="form-title">OF & <em>CO</em></h1>
+      <p class="form-desc">Prijava traje manje od minute · Diskrecija zajamčena · Bez obaveza</p>
+    </div>
+
+    <div class="success-state" id="successState">
+      <div class="success-icon">✦</div>
+      <h2 class="success-title">Hvala na <em>prijavi</em></h2>
+      <p class="success-msg">Tvoja poruka je primljena. Javit ćemo ti se u najkraćem roku — obično unutar 24 sata.<br/><br/>Obostrana diskrecija na prvom mjestu.</p>
+      <a class="btn-back" href="index.html">← Povratak na stranicu</a>
+    </div>
+
+    <div class="form-card" id="formCard">
+      <form
+        name="of-co-upitnik"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        id="mainForm"
+      >
+        <input type="hidden" name="form-name" value="of-co-upitnik" />
+        <p style="display:none"><label>Ne ispunjavaj: <input name="bot-field" /></label></p>
+
+        <!-- 1. OSOBNI PODACI -->
+        <div class="form-section">
+          <div class="section-heading">Osobni podaci</div>
+
+          <div class="field">
+            <label>Ime (može inicijali ili nadimak) <span class="req">*</span></label>
+            <div class="name-row">
+              <div>
+                <input type="text" name="ime" placeholder="Ime" required autocomplete="given-name" />
+                <div class="name-sub">First name</div>
+              </div>
+              <div>
+                <input type="text" name="prezime" placeholder="Prezime" autocomplete="family-name" />
+                <div class="name-sub">Last name</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">Punoljetna? <span class="req">*</span></div>
+            <div class="radio-row" id="punoljetnaGroup">
+              <label class="radio-pill">
+                <input type="radio" name="punoljetna" value="da" required />
+                <span class="radio-dot"></span> DA
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="punoljetna" value="ne" />
+                <span class="radio-dot"></span> NE
+              </label>
+            </div>
+            <div id="maloljetnaMsg" style="display:none; margin-top:1.2rem; padding:1.2rem 1.5rem; border:1px solid rgba(232,184,109,0.3); background:rgba(232,184,109,0.06);">
+              <p style="font-size:0.88rem; color:rgba(245,230,250,0.65); line-height:1.6;">
+                Žao nam je — surađujemo isključivo sa punoljetnim osobama.
+              </p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Grad?</label>
+            <input type="text" name="grad" placeholder="Npr. Zagreb, Split, Rijeka..." />
+          </div>
+        </div>
+
+        <div id="formBody">
+        <!-- 2. ISKUSTVO I OPREMA -->
+        <div class="form-section">
+          <div class="section-heading">Iskustvo i oprema</div>
+
+          <div class="field">
+            <table class="dane-table">
+              <thead>
+                <tr>
+                  <th style="text-align:left; padding-left:1.2rem; width:auto;"></th>
+                  <th>DA</th>
+                  <th>NE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Imaš li već OF ili neku sličnu platformu?</td>
+                  <td class="r-cell">
+                    <label class="table-radio" data-group="of_platforma">
+                      <input type="radio" name="of_platforma" value="da" />
+                      <span class="table-dot"></span>
+                    </label>
+                  </td>
+                  <td class="r-cell">
+                    <label class="table-radio" data-group="of_platforma">
+                      <input type="radio" name="of_platforma" value="ne" />
+                      <span class="table-dot"></span>
+                    </label>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Imaš li već menadžera ili nekoga tko ti pomaže?</td>
+                  <td class="r-cell">
+                    <label class="table-radio" data-group="menager">
+                      <input type="radio" name="menager" value="da" />
+                      <span class="table-dot"></span>
+                    </label>
+                  </td>
+                  <td class="r-cell">
+                    <label class="table-radio" data-group="menager">
+                      <input type="radio" name="menager" value="ne" />
+                      <span class="table-dot"></span>
+                    </label>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Imaš li mobilni telefon sa solidnom kamerom?</td>
+                  <td class="r-cell">
+                    <label class="table-radio" data-group="kamera">
+                      <input type="radio" name="kamera" value="da" />
+                      <span class="table-dot"></span>
+                    </label>
+                  </td>
+                  <td class="r-cell">
+                    <label class="table-radio" data-group="kamera">
+                      <input type="radio" name="kamera" value="ne" />
+                      <span class="table-dot"></span>
+                    </label>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Imaš li zadovoljavajuće osvjetljenje?</td>
+                  <td class="r-cell">
+                    <label class="table-radio" data-group="osvjetljenje">
+                      <input type="radio" name="osvjetljenje" value="da" />
+                      <span class="table-dot"></span>
+                    </label>
+                  </td>
+                  <td class="r-cell">
+                    <label class="table-radio" data-group="osvjetljenje">
+                      <input type="radio" name="osvjetljenje" value="ne" />
+                      <span class="table-dot"></span>
+                    </label>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="field">
+            <label>Koliko sati tjedno možeš izdvojiti za kreiranje sadržaja?</label>
+            <input type="number" name="sati_tjedno" placeholder="Npr. 10" min="1" max="168" style="max-width:220px;" />
+          </div>
+
+          <div class="field">
+            <div class="field-label">Područja prikazivanja</div>
+            <div class="check-list">
+              <label class="check-item">
+                <input type="checkbox" name="podrucje" value="cijeli_svijet" />
+                <span class="check-box"></span>
+                Cijeli svijet
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="podrucje" value="sve_osim_regije" />
+                <span class="check-box"></span>
+                Sve osim Hrvatske, Srbije, Bosne, Slovenije...
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="podrucje" value="sve_osim_europe" />
+                <span class="check-box"></span>
+                Sve osim Europe
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="podrucje" value="drzave_po_izboru" />
+                <span class="check-box"></span>
+                Države po izboru
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. ANONIMNOST & KONTAKT -->
+        <div class="form-section">
+          <div class="section-heading">Anonimnost i kontakt</div>
+
+          <div class="field">
+            <div class="field-label">Stupanj anonimnosti</div>
+            <div class="check-list">
+              <label class="check-item">
+                <input type="checkbox" name="anonimnost" value="potpuno_otkriveno" />
+                <span class="check-box"></span>
+                Potpuno otkriveno lice
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="anonimnost" value="maska_sminka_perika" />
+                <span class="check-box"></span>
+                Otkriveno uz masku, šminku, periku (neprepoznatljiva)
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="anonimnost" value="bez_lica" />
+                <span class="check-box"></span>
+                Bez lica
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Broj telefona <span style="color:rgba(245,230,250,0.28); font-size:0.65rem; text-transform:none; letter-spacing:0;">(nije obavezno)</span></label>
+            <input type="tel" name="telefon" placeholder="+385 9X XXX XXXX" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <div class="field-label">Komunikacija na:</div>
+            <div class="check-list">
+              <label class="check-item">
+                <input type="checkbox" name="komunikacija" value="whatsapp" />
+                <span class="check-box"></span>
+                WhatsApp
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="komunikacija" value="viber" />
+                <span class="check-box"></span>
+                Viber
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="komunikacija" value="telegram" />
+                <span class="check-box"></span>
+                Telegram
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="komunikacija" value="signal" />
+                <span class="check-box"></span>
+                Signal
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="komunikacija" value="email" />
+                <span class="check-box"></span>
+                E-mail
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" name="email" placeholder="tvoj@email.com" required autocomplete="email" />
+          </div>
+        </div>
+
+        <!-- 4. NAPOMENE -->
+        <div class="form-section">
+          <div class="section-heading">Napomene i pitanja</div>
+
+          <div class="field">
+            <label>Dodatne napomene i pitanja:</label>
+            <textarea name="napomene" placeholder="Reci nam nešto o sebi, postavi pitanje ili dodaj bilo što što smatraš važnim..."></textarea>
+          </div>
+
+          <p class="disclaimer">
+            Niti jedan podatak iz ovog upitnika neće biti proslijeđen trećim osobama.
+            <strong>OBOSTRANA DISKRECIJA NA PRVOM MJESTU !!!</strong>
+          </p>
+        </div>
+
+        </div><!-- /#formBody -->
+
+        <!-- SUBMIT -->
+        <div class="form-footer">
+          <button type="submit" class="btn-submit" id="submitBtn">Pošalji →</button>
+          <p class="form-note">Odgovaramo unutar 24 sata · Sve ostalo gradimo zajedno</p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    <div style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; letter-spacing:0.3em; color:var(--gold); margin-bottom:0.5rem;">OF & CO</div>
+    <div style="display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center; margin-bottom:0.8rem;">
+      <a href="privacy-policy.html" style="font-size:0.7rem; color:rgba(245,230,250,0.25); text-decoration:none; letter-spacing:0.08em; text-transform:uppercase; transition:color 0.3s;" onmouseover="this.style.color='#e8b86d'" onmouseout="this.style.color='rgba(245,230,250,0.25)'">Privacy Policy</a>
+      <a href="terms-of-use.html" style="font-size:0.7rem; color:rgba(245,230,250,0.25); text-decoration:none; letter-spacing:0.08em; text-transform:uppercase;" onmouseover="this.style.color='#e8b86d'" onmouseout="this.style.color='rgba(245,230,250,0.25)'">Terms of Use</a>
+      <a href="cookie-policy.html" style="font-size:0.7rem; color:rgba(245,230,250,0.25); text-decoration:none; letter-spacing:0.08em; text-transform:uppercase;" onmouseover="this.style.color='#e8b86d'" onmouseout="this.style.color='rgba(245,230,250,0.25)'">Cookie Policy</a>
+      <a href="gdpr.html" style="font-size:0.7rem; color:rgba(245,230,250,0.25); text-decoration:none; letter-spacing:0.08em; text-transform:uppercase;" onmouseover="this.style.color='#e8b86d'" onmouseout="this.style.color='rgba(245,230,250,0.25)'">GDPR</a>
+    </div>
+    <p>© 2025 OF & CO — Sva prava pridržana</p>
+  </footer>
+
+  <script>
+    // Radio pills
+    document.querySelectorAll('.radio-row').forEach(group => {
+      group.querySelectorAll('.radio-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          group.querySelectorAll('.radio-pill').forEach(p => p.classList.remove('checked'));
+          pill.classList.add('checked');
+          pill.querySelector('input').checked = true;
+
+          // Maloljetna blokada
+          if (group.id === 'punoljetnaGroup') {
+            const val = pill.querySelector('input').value;
+            const msg = document.getElementById('maloljetnaMsg');
+            const formBody = document.getElementById('formBody');
+            const submitArea = document.getElementById('submitBtn');
+
+            if (val === 'ne') {
+              msg.style.display = 'block';
+              // sakrij ostatak forme i submit
+              formBody.style.display = 'none';
+              submitArea.closest('.form-footer').style.display = 'none';
+            } else {
+              msg.style.display = 'none';
+              formBody.style.display = 'block';
+              submitArea.closest('.form-footer').style.display = 'block';
+            }
+          }
+        });
+      });
+    });
+
+    // Table radios — match by name attribute (same row)
+    document.querySelectorAll('.table-radio').forEach(label => {
+      label.addEventListener('click', () => {
+        const name = label.querySelector('input').name;
+        document.querySelectorAll(`.table-radio`).forEach(l => {
+          if (l.querySelector('input').name === name) l.classList.remove('checked');
+        });
+        label.classList.add('checked');
+        label.querySelector('input').checked = true;
+      });
+    });
+
+    // Checkboxes
+    document.querySelectorAll('.check-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const cb = item.querySelector('input[type="checkbox"]');
+        cb.checked = !cb.checked;
+        item.classList.toggle('checked', cb.checked);
+      });
+    });
+
+    // AJAX submit → Netlify
+    const form = document.getElementById('mainForm');
+    const formCard = document.getElementById('formCard');
+    const formHeader = document.getElementById('formHeader');
+    const successState = document.getElementById('successState');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Šaljem...';
+
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+        if (res.ok) {
+          formCard.classList.add('hidden');
+          formHeader.classList.add('hidden');
+          successState.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          throw new Error();
+        }
+      } catch {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Pošalji →';
+        alert('Greška pri slanju. Pokušaj ponovo ili nas kontaktiraj direktno na +385 95 386 0528.');
+      }
+    });
+  </script>
+
+</body>
+</html>

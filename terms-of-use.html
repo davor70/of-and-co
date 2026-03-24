@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="hr" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uvjeti korištenja — OF & CO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2d1b3d" />
+  <style>
+    :root {
+      --black: #2d1b3d;
+      --cream: #f5e6fa;
+      --gold: #e8b86d;
+      --gold-light: #f5d49a;
+      --muted: #9a7aaa;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #2d1b3d;
+      color: #f5e6fa;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: linear-gradient(to bottom, rgba(45,27,61,0.97) 0%, transparent 100%);
+    }
+    .nav-logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-back {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #f5e6fa;
+      text-decoration: none;
+      border: 1px solid rgba(232,184,109,0.4);
+      padding: 0.6rem 1.4rem;
+      transition: all 0.3s ease;
+    }
+    .nav-back:hover { border-color: var(--gold); color: var(--gold); }
+    .legal-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 9rem 2rem 6rem;
+    }
+    .legal-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .legal-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+    .legal-title em { font-style: italic; color: var(--gold-light); }
+    .legal-date {
+      font-size: 0.78rem;
+      color: rgba(245,230,250,0.35);
+      letter-spacing: 0.1em;
+      margin-bottom: 3.5rem;
+      display: block;
+    }
+    .legal-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin-bottom: 3.5rem;
+    }
+    .legal-section {
+      margin-bottom: 2.8rem;
+    }
+    .legal-section h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+      margin-bottom: 0.8rem;
+    }
+    .legal-section p {
+      font-size: 0.9rem;
+      color: rgba(245,230,250,0.65);
+      margin-bottom: 0.8rem;
+    }
+    .legal-section ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 0.8rem;
+    }
+    .legal-section ul li {
+      font-size: 0.9rem;
+      color: rgba(245,230,250,0.65);
+      padding: 0.3rem 0 0.3rem 1.2rem;
+      position: relative;
+    }
+    .legal-section ul li::before {
+      content: "◆";
+      font-size: 0.4rem;
+      color: var(--gold);
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+    }
+    .legal-section a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .legal-section a:hover { color: var(--gold-light); }
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 2.5rem 2rem;
+      border-top: 1px solid rgba(232,184,109,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+    }
+    .footer-legal {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-legal a {
+      font-size: 0.7rem;
+      color: rgba(245,230,250,0.5);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+    .footer-legal a:hover { color: var(--gold); }
+    .footer-copy {
+      font-size: 0.7rem;
+      color: rgba(245,230,250,0.35);
+      letter-spacing: 0.1em;
+    }
+    @media (max-width: 600px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .legal-wrap { padding: 7rem 1.5rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="/">OF & CO</a>
+    <a class="nav-back" href="/">← Natrag</a>
+  </nav>
+
+  <div class="legal-wrap">
+    <span class="legal-label">Pravni dokumenti</span>
+    <h1 class="legal-title">Uvjeti <em>korištenja</em></h1>
+    <span class="legal-date">Zadnja izmjena: ožujak 2025.</span>
+    <div class="legal-divider"></div>
+    
+        <div class="legal-section">
+          <h2>1. Prihvaćanje uvjeta</h2>
+          <p>Pristupom i korištenjem ove web stranice (ofandco.com) prihvaćate ove Uvjete korištenja u cijelosti. Ako se ne slažete s bilo kojim dijelom uvjeta, molimo vas da ne koristite ovu stranicu.</p>
+        </div>
+        <div class="legal-section">
+          <h2>2. Sadržaj stranice</h2>
+          <p>Ova stranica služi isključivo za informiranje potencijalnih suradnica i kontaktiranje tima OF & CO. Sav sadržaj na stranici (tekstovi, slike, dizajn) vlasništvo je OF & CO te ga nije dopušteno reproducirati bez pisanog odobrenja.</p>
+        </div>
+        <div class="legal-section">
+          <h2>3. Uvjeti suradnje</h2>
+          <p>Ispunjavanjem upitnika ne nastaje nikakva pravna obveza ni za vas ni za OF & CO. Suradnja se formalizira isključivo potpisivanjem zasebnog ugovora o suradnji, koji detaljno uređuje:</p>
+          <ul>
+            <li>Raspodjelu prihoda (70% kreatorica / 30% OF & CO)</li>
+            <li>Prava i obveze obje strane</li>
+            <li>Zaštitu privatnosti i identiteta</li>
+            <li>Uvjete raskida suradnje</li>
+          </ul>
+        </div>
+        <div class="legal-section">
+          <h2>4. Zabranjena upotreba</h2>
+          <p>Zabranjeno je koristiti ovu stranicu za:</p>
+          <ul>
+            <li>Lažno predstavljanje ili prijevaru</li>
+            <li>Slanje neželjenih poruka (spam)</li>
+            <li>Bilo kakvu ilegalnu aktivnost</li>
+            <li>Prikupljanje podataka o drugim korisnicima</li>
+          </ul>
+        </div>
+        <div class="legal-section">
+          <h2>5. Ograničenje odgovornosti</h2>
+          <p>OF & CO ne odgovara za eventualne tehničke poteškoće u radu stranice, niti za sadržaj vanjskih stranica na koje eventualno upućujemo. Stranica se pruža "kakva jest" bez jamstava dostupnosti.</p>
+        </div>
+        <div class="legal-section">
+          <h2>6. Izmjene uvjeta</h2>
+          <p>Zadržavamo pravo izmjene ovih uvjeta u bilo koje vrijeme. Nastavak korištenja stranice nakon objave izmjena smatra se prihvaćanjem novih uvjeta.</p>
+        </div>
+        <div class="legal-section">
+          <h2>7. Mjerodavno pravo</h2>
+          <p>Na ove uvjete primjenjuje se pravo Republike Hrvatske. Za sve sporove nadležan je sud u Rijeci.</p>
+        </div>
+        
+  </div>
+
+  <footer>
+    <div class="footer-logo">OF & CO</div>
+    <div class="footer-legal">
+      <a href="privacy-policy.html">Politika privatnosti</a>
+      <a href="terms-of-use.html">Uvjeti korištenja</a>
+      <a href="cookie-policy.html">Politika kolačića</a>
+      <a href="gdpr.html">GDPR</a>
+    </div>
+    <p class="footer-copy">© 2025 OF & CO — Sva prava pridržana</p>
+  </footer>
+</body>
+</html>
